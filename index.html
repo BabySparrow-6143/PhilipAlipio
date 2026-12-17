@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Digital Calling Card</title>
+  <meta name="theme-color" content="#0a0a0a" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: #0a0a0a;
+      color: #f5f5f5;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+    .card {
+      width: 100%;
+      max-width: 400px;
+      background: linear-gradient(160deg, #171717 0%, #0f0f0f 100%);
+      border: 1px solid #2a2a2a;
+      border-radius: 24px;
+      padding: 32px 24px;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
+    }
+    .avatar {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      margin: 0 auto 16px;
+      border: 2px solid #3a3a3a;
+      background: #222;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 32px;
+      font-weight: 700;
+      color: #d4af37;
+      overflow: hidden;
+    }
+    .avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    h1 { font-size: 22px; font-weight: 700; letter-spacing: 0.3px; margin-bottom: 4px; }
+    .role { font-size: 14px; color: #b5b5b5; margin-bottom: 2px; }
+    .company { font-size: 13px; color: #d4af37; font-weight: 600; margin-bottom: 16px; }
+    .bio { font-size: 13px; color: #9a9a9a; line-height: 1.5; margin-bottom: 24px; }
+    .save-btn {
+      width: 100%;
+      padding: 15px;
+      border: none;
+      border-radius: 14px;
+      background: #f5f5f5;
+      color: #0a0a0a;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-bottom: 18px;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+    .save-btn:active { transform: scale(0.98); opacity: 0.9; }
+    .links { display: flex; flex-direction: column; gap: 10px; }
+    .link-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 16px;
+      background: #1a1a1a;
+      border: 1px solid #2b2b2b;
+      border-radius: 14px;
+      color: #f5f5f5;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .link-btn:hover { background: #222; border-color: #444; }
+    .link-sub { font-size: 12px; color: #888; max-width: 55%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="avatar" id="avatar"></div>
+    <h1 id="fullName"></h1>
+    <div class="role" id="jobTitle"></div>
+    <div class="company" id="company"></div>
+    <p class="bio" id="bio"></p>
+
+    <button class="save-btn" id="saveContactBtn">+ Save to Contacts</button>
+    <div class="links" id="links"></div>
+  </main>
+
+  <script>
+    // ==========================================
+    // EDIT YOUR DETAILS HERE ANYTIME
+    // ==========================================
+    const PROFILE = {
+      firstName: "Philip",
+      lastName: "Alipio",
+      jobTitle: "Account Executive",
+      company: "Circle Transport Corporation",
+      bio: "Tap below to save my contact details or reach out anytime.",
+      phone: "+639088109629",
+      email: "pralipio@circletransportcorp.com",
+      website: "https://www.circletransport.com.ph/",
+      location: "Manila, Philippines",
+      // Optional: Upload a photo named "photo.jpg" to your repo, then change "" to "photo.jpg"
+      photo: "",
+      // Add, edit, or remove any link buttons below
+      links: [
+        { label: "Call Mobile", sub: "+63 908 810 9629", url: "tel:+63908109629" },
+        { label: "Email Me", sub: "pralipio@circletransportcorp.com", url: "mailto:pralipio@circletransportcorp.com" },
+        { label: "Facebook", sub: "@CircleTransportCorporation", url: "https://www.facebook.com/CircleTransportCorporation/" },
+      ]
+    };
+    // ==========================================
+
+    const fullName = `${PROFILE.firstName} ${PROFILE.lastName}`.trim();
+    document.title = `${fullName} | Digital Card`;
+    document.getElementById("fullName").textContent = fullName;
+    document.getElementById("jobTitle").textContent = PROFILE.jobTitle;
+    document.getElementById("company").textContent = PROFILE.company;
+    document.getElementById("bio").textContent = PROFILE.bio;
+
+    const avatarEl = document.getElementById("avatar");
+    const initials = `${PROFILE.firstName[0] || ""}${PROFILE.lastName[0] || ""}`.toUpperCase();
+    if (PROFILE.photo) {
+      const img = document.createElement("img");
+      img.src = PROFILE.photo;
+      img.alt = fullName;
+      img.onerror = () => { avatarEl.textContent = initials; };
+      avatarEl.appendChild(img);
+    } else {
+      avatarEl.textContent = initials;
+    }
+
+    const linksEl = document.getElementById("links");
+    PROFILE.links.forEach(item => {
+      const a = document.createElement("a");
+      a.className = "link-btn";
+      a.href = item.url;
+      if (item.url.startsWith("http")) {
+        a.target = "_blank";
+        a.rel = "noopener noreferrer";
+      }
+      const labelSpan = document.createElement("span");
+      labelSpan.textContent = item.label;
+      const subSpan = document.createElement("span");
+      subSpan.className = "link-sub";
+      subSpan.textContent = item.sub || "";
+      a.appendChild(labelSpan);
+      a.appendChild(subSpan);
+      linksEl.appendChild(a);
+    });
+
+    document.getElementById("saveContactBtn").addEventListener("click", () => {
+      const vcard = [
+        "BEGIN:VCARD",
+        "VERSION:3.0",
+        `N:${PROFILE.lastName};${PROFILE.firstName};;;`,
+        `FN:${fullName}`,
+        `ORG:${PROFILE.company}`,
+        `TITLE:${PROFILE.jobTitle}`,
+        `TEL;TYPE=CELL,VOICE:${PROFILE.phone}`,
+        `EMAIL;TYPE=INTERNET,WORK:${PROFILE.email}`,
+        `URL:${PROFILE.website}`,
+        `ADR;TYPE=WORK:;;${PROFILE.location};;;;`,
+        `NOTE:${PROFILE.bio}`,
+        "END:VCARD"
+      ].join("\r\n");
+
+      const blob = new Blob([vcard], { type: "text/vcard;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = `${fullName.replace(/\s+/g, "_")}.vcf`;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    });
+  </script>
+</body>
+</html>
